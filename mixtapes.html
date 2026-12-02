@@ -338,6 +338,41 @@
         html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         body { -webkit-text-stroke: 0.25px #000000; }
         input, button, textarea { -webkit-text-stroke: 0; }
+
+        /* ===== TYPE SCALE (same on every page) =====
+           the whole site uses just 3 sizes. change these 3 lines to
+           resize everything at once:
+             --small  dates, clock, "last online", signatures, little notes
+             --body   posts, letters, menu links, about, titles
+             --title  the first line of each journal post
+           --leading is the line spacing for posts and letters.
+           phones get a slightly smaller base (see the @media below). */
+        html { font-size: 18px; }
+        @media (max-width: 600px) { html { font-size: 16.5px; } }
+        :root {
+            --small: 0.8rem;
+            --body: 1rem;
+            --title: 1.15rem;
+            --leading: 1.4;
+        }
+        body { font-size: var(--body); }
+
+        /* header: clock + last online small, menu at body size */
+        .clock-line { font-size: min(var(--small), calc((100vw - 40px) / 26)); }
+        #last-online { font-size: var(--small); }
+        #headerLinks a, .back-link, .email-link, .email-reveal { font-size: var(--body); }
+        #headerLinks { min-height: 1.2em; }
+        @media (max-width: 600px) {
+            #headerLinks .email-reveal { font-size: min(var(--body), calc((100vw - 42px) / 18.6)); }
+        }
+        @media (max-width: 359px) {
+            #headerLinks > a { font-size: var(--body) !important; }
+        }
+        .about-link, .about-text { font-size: var(--small); }
+        @media (max-width: 600px) { .logo-image { height: 96px; } }
+        /* mixtape titles and notes */
+        .grid-item-title { font-size: var(--body); }
+        .grid-item-content { font-size: var(--body); line-height: var(--leading); }
     </style>
 </head>
 <body>
