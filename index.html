@@ -495,10 +495,56 @@
         .entry-content { font-size: var(--body); line-height: var(--leading); letter-spacing: 0.01em; }
         .entry-content .post-title { font-size: var(--title); }
         .tester-input, .submission-text { font-size: var(--small); }
+
+        /* ===== OPENING CURTAIN =====
+           lauren bacall on black when you first arrive; click or tap anywhere
+           and she mists away into the homepage. it shows once per visit
+           (coming back from mixtapes or ask romcomma skips it).
+           CURTAIN SIZE: change 480px / 80vw / 75vh below.
+           to remove the little "enter" hint, delete the .curtain-hint lines. */
+        #curtain {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10001;              /* above the page, below the dog nose cursor */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            cursor: none;
+            transition: opacity 1.2s ease-out, filter 1.2s ease-out;
+        }
+        #curtain img {
+            display: block;
+            width: min(480px, 80vw);
+            max-height: 75vh;
+            object-fit: contain;
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+        #curtain .curtain-hint {
+            font-size: var(--small);
+            color: #999;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in 2s forwards;
+        }
+        #curtain.lifting { opacity: 0; filter: blur(4px); pointer-events: none; }
+        html.curtain-seen #curtain { display: none; }
+        @media (prefers-reduced-motion: reduce) { #curtain { transition: none; } }
     </style>
+    <script>
+        try { if (sessionStorage.getItem('curtainSeen')) document.documentElement.classList.add('curtain-seen'); } catch (e) {}
+    </script>
 </head>
 <body>
     <div id="custom-cursor"></div>
+
+    <!-- opening curtain: click or tap to enter -->
+    <div id="curtain" role="button" tabindex="0" aria-label="enter screenshot scents">
+        <img src="lauren bacall halftone.gif" alt="">
+        <div class="curtain-hint">enter</div>
+    </div>
     <a href="#" class="about-link" id="aboutLink">about</a>
     
     <aside class="tester-strip" data-nosnippet>
@@ -537,6 +583,20 @@
     </div>
 
     <script>
+        // opening curtain: lift it on click, tap or enter key, once per visit
+        (function () {
+            const curtain = document.getElementById('curtain');
+            if (!curtain || document.documentElement.classList.contains('curtain-seen')) return;
+            curtain.focus();
+            const lift = () => {
+                if (curtain.classList.contains('lifting')) return;
+                curtain.classList.add('lifting');
+                try { sessionStorage.setItem('curtainSeen', '1'); } catch (e) {}
+                setTimeout(() => curtain.remove(), 1300);
+            };
+            curtain.addEventListener('click', lift);
+            curtain.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lift(); } });
+        })();
 
         function updateDateTime() {
             const now = new Date();
