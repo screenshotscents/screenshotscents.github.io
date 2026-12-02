@@ -395,6 +395,49 @@
             max-width: 480px;
             margin: 0 auto 10px;
         }
+
+        /* ===== TYPE SCALE (same on every page) =====
+           the whole site uses just 3 sizes. change these 3 lines to
+           resize everything at once:
+             --small  dates, clock, "last online", signatures, little notes
+             --body   posts, letters, menu links, about, titles
+             --title  the first line of each journal post
+           --leading is the line spacing for posts and letters.
+           phones get a slightly smaller base (see the @media below). */
+        html { font-size: 18px; }
+        @media (max-width: 600px) { html { font-size: 16.5px; } }
+        :root {
+            --small: 0.8rem;
+            --body: 1rem;
+            --title: 1.15rem;
+            --leading: 1.4;
+        }
+        body { font-size: var(--body); }
+
+        /* header: clock + last online small, menu at body size */
+        .clock-line { font-size: min(var(--small), calc((100vw - 40px) / 26)); }
+        #last-online { font-size: var(--small); }
+        #headerLinks a, .back-link, .email-link, .email-reveal { font-size: var(--body); }
+        #headerLinks { min-height: 1.2em; }
+        @media (max-width: 600px) {
+            #headerLinks .email-reveal { font-size: min(var(--body), calc((100vw - 42px) / 18.6)); }
+        }
+        @media (max-width: 359px) {
+            #headerLinks > a { font-size: var(--body) !important; }
+        }
+        .about-link, .about-text { font-size: var(--small); }
+        @media (max-width: 600px) { .logo-image { height: 96px; } }
+        /* ask romcomma: intro and letters at body size, signatures small */
+        .intro { font-size: var(--body); line-height: var(--leading); }
+        .entry { font-size: var(--body); line-height: var(--leading); }
+        .headline { font-size: var(--body); }
+        .signed, .sample-note, .ask-status { font-size: var(--small); }
+        .ask-box button { font-size: var(--small); }
+        /* ASK BUTTON: sits on its own line, exactly centered under the box */
+        .ask-box button { display: block; margin: 10px auto 0; }
+        /* on phones the long email address leaves big gaps in justified text,
+           so the intro is centered there instead */
+        @media (max-width: 600px) { .intro { text-align: center; } }
     </style>
 </head>
 <body>
