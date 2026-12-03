@@ -386,14 +386,14 @@
         body { -webkit-text-stroke: 0.25px #000000; }
         input, button, textarea { -webkit-text-stroke: 0; }
 
-        /* the klute gif above the intro: same width as the ask box, centered.
-           shown in its own colors (no flipping).
-           SIZE: change 480px to make it bigger or smaller */
+        /* the pulse points diagram above the intro, white lines on black, centered.
+           it's tall, so it's narrower than the ask box.
+           SIZE: change 300px (desktop) and 70vw (phones) to make it bigger or smaller */
         .ask-visual {
             display: block;
-            width: 100%;
-            max-width: 480px;
-            margin: 0 auto 10px;
+            width: min(300px, 70vw);
+            height: auto;
+            margin: 0 auto 24px;
         }
 
         /* ===== TYPE SCALE (same on every page) =====
@@ -459,7 +459,7 @@
 
     <main>
 
-        <img src="klute.gif" alt="" class="ask-visual">
+        <img src="pulse_points.png" alt="pulse points: where to wear scent" class="ask-visual">
 
         <div class="intro">
             if you're stuck with something tender, embarrassing, or just plain horny, drop romcomma a line. ask anonymously below, or write to <span class="keep-together"><a id="askEmail" href="#">ask [at] screenshotscents.com</a>.</span> romcomma reads every letter and answers a few each week.
