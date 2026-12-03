@@ -435,9 +435,11 @@
         .ask-box button { font-size: var(--small); }
         /* ASK BUTTON: sits on its own line, exactly centered under the box */
         .ask-box button { display: block; margin: 10px auto 0; }
-        /* on phones the long email address leaves big gaps in justified text,
-           so the intro is centered there instead */
-        @media (max-width: 600px) { .intro { text-align: center; } }
+        /* on phones the intro stays justified; the long email address gets its
+           own centered line so it doesn't stretch big gaps into the text */
+        @media (max-width: 600px) {
+            .keep-together { display: block; text-align: center; margin: 2px 0; }
+        }
     </style>
 </head>
 <body>
