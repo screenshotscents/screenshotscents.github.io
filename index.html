@@ -521,6 +521,16 @@
             -webkit-user-drag: none;
             user-select: none;
         }
+        /* TILED: bacall repeats edge to edge on every screen.
+           TILE SIZE: 320px on desktop, 180px on phones (change either below). */
+        #curtain {
+            background: #000 url('lauren bacall halftone.gif') repeat center center;
+            background-size: 320px auto;
+        }
+        #curtain img { display: none; }
+        @media (max-width: 600px) {
+            #curtain { background-size: 180px auto; }
+        }
         #curtain.lifting { opacity: 0; filter: blur(4px); pointer-events: none; }
         html.curtain-seen #curtain { display: none; }
         @media (prefers-reduced-motion: reduce) { #curtain { transition: none; } }
