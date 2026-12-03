@@ -435,11 +435,9 @@
         .ask-box button { font-size: var(--small); }
         /* ASK BUTTON: sits on its own line, exactly centered under the box */
         .ask-box button { display: block; margin: 10px auto 0; }
-        /* on phones the intro stays justified; the long email address gets its
-           own centered line so it doesn't stretch big gaps into the text */
-        @media (max-width: 600px) {
-            .keep-together { display: block; text-align: center; margin: 2px 0; }
-        }
+        /* on phones the email address flows inline with the text and may break
+           right after the @, so the justified lines stay even */
+        .intro { -webkit-hyphens: auto; }
     </style>
 </head>
 <body>
@@ -462,7 +460,7 @@
         <img src="pulse_points.png" alt="pulse points: where to wear scent" class="ask-visual">
 
         <div class="intro">
-            if you're stuck with something tender, embarrassing, or just plain horny, drop romcomma a line. ask anonymously below, or write to <span class="keep-together"><a id="askEmail" href="#">ask [at] screenshotscents.com</a>.</span> romcomma reads every letter and answers a few each week.
+            if you're stuck with something tender, embarrassing, or just plain horny, drop romcomma a line. romcomma reads every letter and answers a few each week. ask anonymously below, or write to <span class="keep-together"><a id="askEmail" href="#">ask [at] screenshotscents.com</a>.</span>
 
             <form class="ask-box" id="askForm" autocomplete="off">
                 <input type="text" id="askQuestion" maxlength="1000" placeholder="smoke breaks, sex and the senses" aria-label="your question" required>
