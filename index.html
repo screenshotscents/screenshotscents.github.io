@@ -634,6 +634,7 @@
         setInterval(updateMoonSymbol, 60000);
 
         const posts = [
+            { timestamp: '2026-12-04T10:00:00', content: 'does it add or subtract?\n\nask romcomma no. 1: casual sex, fuck buddies and the cutthroat c\'s', photo: 'triangle.png', link: 'ask-romcomma.html#does-it-add-or-subtract' },
             { timestamp: '2026-11-18T23:23:00', content: 'DJ Naked In My Room - 002', photo: 'SS002 thumbnail.jpeg', link: 'https://screenshotscents.bandcamp.com/album/dj-naked-in-my-room-screenshot-scents-002' },
             { timestamp: '2026-04-20T11:11:00', content: 'ebilen - 001', photo: 'SS001 thumbnail.png', link: 'https://screenshotscents.bandcamp.com/album/ebilen-screenshot-scents-001' },
             { timestamp: '2026-11-12T21:08:00', content: 'to short-circuit\n\nbumper-to-bumper rush hour traffic on the hottest day of summer\nthe dash read a hundred thirty deg f\nwhile zoomer customer berating siri to check daisos inventory\nshe mustve wanted something very specific\nim just here for the ac\nthe smell of lincoln logs\ndont push yr luck\nhorny tooth pain\nthis too lost to a month called october\napprox three hundred planograms', photo: '' },
@@ -741,7 +742,7 @@
                 let photoHtml = '';
                 if (post.photo) {
                     const img = `<img src="${post.photo}" alt="Blog photo" class="post-photo" loading="lazy" decoding="async">`;
-                    photoHtml = `<div class="post-photo-wrapper">${post.link ? `<a href="${post.link}" target="_blank">${img}</a>` : img}</div>`;
+                    photoHtml = `<div class="post-photo-wrapper">${post.link ? `<a href="${post.link}"${post.link.startsWith('http') ? ' target="_blank"' : ''}>${img}</a>` : img}</div>`;   // links to your own pages open in the same tab
                 }
 
                 div.innerHTML = `
