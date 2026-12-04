@@ -531,8 +531,10 @@
             filter: blur(12px);
             transform: translate3d(var(--dx), var(--dy), 0) scale(1.25);
             will-change: opacity, filter, transform;
-            /* DISSIPATE: how fast it melts back into mist when it scrolls away */
-            transition: opacity 0.7s ease-in, -webkit-filter 0.7s ease-in, filter 0.7s ease-in, transform 0.7s ease-in;
+            /* DISSIPATE: the spray played in reverse, last word first, melting back
+               out into mist with the mirror-image timing */
+            transition: opacity 1.1s ease-in, -webkit-filter 1.1s ease-in, filter 1.1s ease-in, transform 1.1s cubic-bezier(0.8, 0, 0.8, 0.2);
+            transition-delay: var(--dr, 0s);
         }
         .feature .headline.sprayed .mist {
             opacity: 1; -webkit-filter: blur(0); filter: blur(0); transform: translate3d(0, 0, 0) scale(1);
@@ -754,10 +756,14 @@
         // back into mist, ready to spray again next time it comes into view.
         document.querySelectorAll('.feature .headline').forEach(h => {
             const mists = [];
-            [...h.querySelectorAll('.word')].forEach((w, i) => {
+            const ws = [...h.querySelectorAll('.word')];
+            const delays = ws.map((w, i) => i * 0.08 + Math.random() * 0.1);
+            const maxD = Math.max(...delays, 0);
+            ws.forEach((w, i) => {
                 const mist = document.createElement('span');
                 mist.className = 'mist';
-                mist.style.setProperty('--d', (i * 0.08 + Math.random() * 0.1).toFixed(2) + 's');
+                mist.style.setProperty('--d', delays[i].toFixed(2) + 's');            // spray: first word first
+                mist.style.setProperty('--dr', (maxD - delays[i]).toFixed(2) + 's');  // dissipate: last word first
                 w.replaceWith(mist); mist.appendChild(w);
                 mists.push(mist);
             });
