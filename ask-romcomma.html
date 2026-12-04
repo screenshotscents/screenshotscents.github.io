@@ -537,15 +537,16 @@
         }
         /* the ask box text matches the intro text above it */
         .ask-box input#askQuestion { font-size: var(--body); }
-        /* ABOUT GIRL: the drawing that stands above "about" in the corner, always there.
-           it's sized to exactly the width of the word "about".
-           GAP: change 10 in the script (space between her feet and "about") */
+        /* ABOUT GIRL: the drawing that stands next to "about" in the corner, always there.
+           she's as wide as the word "about" and walks left as the about line types out.
+           GAP: change GIRL_GAP in the script (space between her and the text) */
         .about-girl {
             position: fixed;
             right: 20px;
-            bottom: 50px;
+            bottom: 20px;
             height: auto;
             z-index: 999;
+            transition: right 0.25s ease-out;
             pointer-events: none;
             user-select: none;
         }
@@ -779,8 +780,24 @@
         // about (same as index.html)
         const aboutLink = document.getElementById('aboutLink');
 
-        // size the drawing to the width of "about" and stand her right on top of it
-        (function () {
+        // ABOUT GIRL: she stands on the same line as "about", just to its left,
+        // as wide as the word. when the about line types out, she steps left
+        // ahead of it, then walks back once "about" returns.
+        const aboutGirl = document.getElementById('aboutGirl');
+        const GIRL_GAP = 8;   // space between her and the text
+        function placeGirl(textEl) {
+            const a = aboutLink.getBoundingClientRect();
+            if (a.width) {
+                aboutGirl.style.width = a.width + 'px';
+                aboutGirl.style.bottom = (window.innerHeight - a.bottom + a.height * 0.18) + 'px';
+            }
+            const w = textEl ? textEl.getBoundingClientRect().width : a.width;
+            aboutGirl.style.right = (20 + w + GIRL_GAP) + 'px';
+        }
+        placeGirl();
+        if (document.fonts) document.fonts.ready.then(() => placeGirl());
+        window.addEventListener('resize', () => { if (!aboutLink.classList.contains('hidden')) placeGirl(); });
+        (function () { return;
             const girl = document.getElementById('aboutGirl');
             const GAP = 10;
             const fit = () => {
@@ -806,13 +823,13 @@
             const fullText = 'romcomma is a blogger who stops and reads nail polish names';
             let i = 0;
             const t = setInterval(() => {
-                if (i < fullText.length) { aboutText.textContent = fullText.substring(0, ++i); }
+                if (i < fullText.length) { aboutText.textContent = fullText.substring(0, ++i); placeGirl(aboutText); }
                 else {
                     clearInterval(t);
                     aboutText.style.borderRight = 'none';
                     setTimeout(() => {
                         aboutText.classList.add('misting');
-                        setTimeout(() => aboutText.remove(), 4000);
+                        setTimeout(() => { aboutText.remove(); aboutClicked = false; aboutLink.classList.remove('hidden'); placeGirl(); }, 4000);
                     }, 500);
                 }
             }, 80);
