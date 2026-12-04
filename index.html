@@ -568,6 +568,8 @@
             pointer-events: none;
             user-select: none;
         }
+        /* italics in posts: wrap words in *stars* */
+        .ital { font-style: italic; }
     </style>
     <script>
         try { if (sessionStorage.getItem('curtainSeen')) document.documentElement.classList.add('curtain-seen'); } catch (e) {}
@@ -669,7 +671,7 @@
         setInterval(updateMoonSymbol, 60000);
 
         const posts = [
-            { timestamp: '2026-12-04T14:52:00', content: 'what is the key to successful casual sex / maintaining a healthy dynamic with a fuck buddy? [ask romcomma.](ask-romcomma.html#does-it-add-or-subtract)', photo: 'triangle.png', link: 'ask-romcomma.html#does-it-add-or-subtract' },
+            { timestamp: '2026-12-04T14:52:00', content: '*what is the key to successful casual sex / maintaining a healthy dynamic with a fuck buddy?* [ask romcomma.](ask-romcomma.html#does-it-add-or-subtract)', photo: 'triangle.png', link: 'ask-romcomma.html#does-it-add-or-subtract' },
             { timestamp: '2026-11-18T23:23:00', content: 'DJ Naked In My Room - 002', photo: 'SS002 thumbnail.jpeg', link: 'https://screenshotscents.bandcamp.com/album/dj-naked-in-my-room-screenshot-scents-002' },
             { timestamp: '2026-04-20T11:11:00', content: 'ebilen - 001', photo: 'SS001 thumbnail.png', link: 'https://screenshotscents.bandcamp.com/album/ebilen-screenshot-scents-001' },
             { timestamp: '2026-11-12T21:08:00', content: 'to short-circuit\n\nbumper-to-bumper rush hour traffic on the hottest day of summer\nthe dash read a hundred thirty deg f\nwhile zoomer customer berating siri to check daisos inventory\nshe mustve wanted something very specific\nim just here for the ac\nthe smell of lincoln logs\ndont push yr luck\nhorny tooth pain\nthis too lost to a month called october\napprox three hundred planograms', photo: '' },
@@ -754,10 +756,16 @@
             return escaped.split('\n').map((line, lineIndex) => {
                 const cls = lineIndex === 0 ? 'word post-title' : 'word';
                 let i = 0;
+                let ital = false;   // words between *stars* are italic
                 const words = (text) => text.split(' ').map(word => {
                     if (!word) return word;
+                    if (word.startsWith('*') && word.length > 1) { ital = true; word = word.slice(1); }
+                    let endItal = false;
+                    if (word.endsWith('*')) { endItal = true; word = word.slice(0, -1); }
                     const delay = ((i++ * 0.1) + (postIndex * 0.3)) % 2;
-                    return `<span class="${cls}" style="animation-delay:${delay.toFixed(2)}s">${word}</span>`;
+                    const out = `<span class="${cls}${ital ? ' ital' : ''}" style="animation-delay:${delay.toFixed(2)}s">${word}</span>`;
+                    if (endItal) ital = false;
+                    return out;
                 }).join(' ');
                 let out = '', last = 0, m;
                 LINK_RE.lastIndex = 0;
