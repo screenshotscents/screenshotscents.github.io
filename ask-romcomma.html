@@ -438,6 +438,69 @@
         /* on phones the email address flows inline with the text and may break
            right after the @, so the justified lines stay even */
         .intro { -webkit-hyphens: auto; }
+
+        /* ===== FEATURE LETTERS: the "girl talk" magazine spread =====
+           big headline, the question as a standout, the reply in justified
+           columns with small subheads and an inset drawing wrapped by text.
+           COLUMNS: 3 on wide screens, 2 on tablets, 1 on phones. */
+        .entry.feature { column-span: all; break-inside: auto; margin: 10px 0 60px; }
+        .feature .headline {
+            background: none;
+            color: inherit;
+            padding: 0;
+            font-size: 2.6rem;
+            line-height: 1.05;
+            letter-spacing: 0.01em;
+            margin: 0 0 16px;
+            -webkit-text-stroke: 0.02em currentColor;
+        }
+        .feature .letter {
+            font-style: italic;
+            font-size: var(--title);
+            line-height: 1.35;
+            padding: 14px 0;
+            margin-bottom: 22px;
+            border-top: 1px solid rgba(255,255,255,0.35);
+            border-bottom: 1px solid rgba(255,255,255,0.35);
+        }
+        .feature .reply {
+            margin-top: 0;
+            columns: 3;
+            column-gap: 30px;
+            column-rule: 1px solid rgba(255,255,255,0.15);
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+        .feature .reply p + p { margin-top: 0.8em; }
+        .feature .subhead {
+            font-weight: normal;
+            font-size: var(--body);
+            letter-spacing: 0.14em;
+            text-align: left;
+            margin: 1.1em 0 0.35em;
+            -webkit-text-stroke: 0.035em currentColor;
+            break-after: avoid;
+        }
+        /* the drawing spans across all the columns, centered.
+           DRAWING SIZE: change 560px */
+        .feature .inset {
+            display: block;
+            column-span: all;
+            width: min(560px, 100%);
+            height: auto;
+            margin: 22px auto 26px;
+        }
+        .feature .reply .signed { column-span: all; }
+        @media (max-width: 900px) { .feature .reply { columns: 2; } }
+        @media (max-width: 600px) {
+            .feature .reply { columns: 1; }
+            .feature .headline { font-size: 2rem; }
+        }
+        /* figure caption under a drawing (fig. 1, fig. 2...) */
+        .feature .inset-fig { column-span: all; margin: 22px auto 26px; text-align: center; }
+        .feature .inset-fig .inset { margin: 0 auto 8px; }
+        .feature .inset-fig figcaption { font-size: var(--small); color: #999; font-style: italic; }
     </style>
 </head>
 <body>
@@ -460,7 +523,7 @@
         <img src="pulse_points.png" alt="pulse points: where to wear scent" class="ask-visual">
 
         <div class="intro">
-            if you're stuck with something tender, embarrassing or just plain horny, drop romcomma a line. romcomma reads every letter and answers a few each week. ask anonymously below, or write to <span class="keep-together"><a id="askEmail" href="#">ask [at] screenshotscents.com</a>.</span>
+            if you're stuck with something tender, embarrassing, or just plain horny, drop romcomma a line. romcomma reads every letter and answers a few each week. ask anonymously below, or write to <span class="keep-together"><a id="askEmail" href="#">ask [at] screenshotscents.com</a>.</span>
 
             <form class="ask-box" id="askForm" autocomplete="off">
                 <input type="text" id="askQuestion" maxlength="1000" placeholder="smoke breaks, sex and the senses" aria-label="your question" required>
@@ -485,7 +548,19 @@
         //     signed: 'their nickname',
         //     reply: 'first paragraph\n\nsecond paragraph'
         // },
+        // feature letters (feature: true) are laid out like a magazine spread:
+        // big headline, justified columns, subheads and an inset drawing.
+        // in the reply: a paragraph starting with "## " becomes a subhead,
+        // and a paragraph that is just [image] places the drawing there.
         const entries = [
+        {
+            "timestamp": "2026-12-04T10:00:00",
+            "feature": true,
+            "headline": "does it add or subtract?",
+            "question": "what is the key to successful casual sex / maintaining a healthy dynamic with a fuck buddy?",
+            "image": "triangle.png",
+            "reply": "yes, the best first question a column could ask for. first things first: a fuck buddy is a relationship. sorry. so is casual sex, even a one-night stand. at its base, sex is a way of relating to another person, which means everything that makes any relationship work or fall apart applies here too. keep that in mind, because it shapes everything that follows.\n\nnow let's argue about the words in your question, because i'm a pedant and it's my column. \"successful,\" \"casual,\" \"healthy,\" \"buddy\". we all carry different meanings for these, and one size does not fit all (in sex or in life). so step one is deciding what they mean for you. here's my dictionary. successful means it adds to your life; it doesn't subtract from it. casual means no expectations. healthy means you're smiling, not crying in the shower. and buddy means companionship in the now, no past, no future required.\n\nthat first definition matters most. just because you feel like you're \"getting experience\" doesn't mean you should stay in something that sucks. what counts is what you take away from it, not how many notches you can point to. ask me how i know.\n\nthe name of the game is freeing yourself from expectations, mostly your own. it's so tempting to build a template in your head of the ideal person and the ideal dynamic, then try to cram whoever shows up into it like a too-small pair of skate shoes. don't. come to each person and each experience as its own thing. sometimes a match you were sure would be a lover turns out to be a cool creative friend instead. that isn't a failure, babe. that's the point.\n\n## safety\n\nbefore anything else, safety is primary. if it doesn't feel safe, it isn't hot. full stop. that goes for your body, your sexual health and your heart. meet somewhere public first, and get yourself there and home on your own terms. share your location with a friend (yes, even if they're cute; especially if they're cute). talk about testing and protection before anything physical, and then actually use the protection. ask the unsexy questions: are you single, are you partnered, what are your agreements? good people answer honestly and openly. if they can't answer \"are you single\" without a four-paragraph backstory, recalibrate, establish and communicate your hard rules. i don't care if you're in the middle of a divorce or not. i'm asking if you're unattached and truly solo. and if you're in the initial stages of trading pictures, leave out your face and anything identifying. continue trading at your discretion.\n\n## know yourself\n\nalongside safety, know yourself before you try to know them. set your boundaries with yourself before you ever set them with someone else. ask what you actually want, because sex, touch, attention and validation are different cravings with different fixes, and no, a 1:30am text is not a hug. your non-negotiables are non-negotiable, so don't trade them for a cute face or a nice jawline. never chase. send the message, then put the phone down. the right people meet you where you are. forever in the school of \"if it's meant to be, it's meant to be.\" to those applicable, beware the oxytocin. your body can catch feelings even when your brain swears it's \"just sex.\" that's biology, not failure. know it going in, and decide what to do with it when it shows up gratuitously.\n\n## the triangle\n\nthen there's the triangle: connection, chemistry and communication. it applies to every relationship, sexual or not, and you need all three for it to work. work as in can be sustained for as long as you'd like the relationship to. connection asks whether you actually like each other as people. do they make you laugh, or are you playing jester for an audience of one? are they listening? are they only talking about/to themselves? are they open-minded? chemistry asks whether the spark is real. do you feel sexier and hotter around them? are you having fun? are you present? or are you anxiously refreshing your phone waiting for them to reply? communication asks whether you can be radically honest with each other: whether you can talk about boundaries, safety, kinks, limits, safe words and feelings without s h a m e, and whether you could say so if something changed. the payoff is high af. trust.\n\n[image]\n\n## the rubric\n\nso here's the cutthroat rubric: are connection, chemistry and communication all a yes? if so, let's fucking go, but if even one is a no... it's not worth your time and energy. you can't force a spark. pretending it's there means lying to them and to yourself, and that's how you end up somewhere that's either not fun or hard to get out of.\n\ncasual doesn't mean careless. it means you get to choose, every single time.\n\nstay safe, stay slutty, stay hydrated. xx"
+        },
         ];
 
         // placeholder letters so you can see the layout.
@@ -548,8 +623,22 @@
             });
         }
 
-        function addParagraphs(parent, text) {
-            text.split('\n\n').forEach(par => parent.appendChild(el('p', '', par)));
+        function addParagraphs(parent, text, entry) {
+            text.split('\n\n').forEach(par => {
+                if (par.startsWith('## ')) { parent.appendChild(el('h4', 'subhead', par.slice(3))); return; }
+                if (par.trim() === '[image]' && entry && entry.image) {
+                    const img = el('img', 'inset');
+                    img.src = entry.image; img.alt = '';
+                    if (entry.caption) {
+                        const fig = el('figure', 'inset-fig');
+                        fig.appendChild(img);
+                        fig.appendChild(el('figcaption', '', entry.caption));
+                        parent.appendChild(fig); return;
+                    }
+                    parent.appendChild(img); return;
+                }
+                parent.appendChild(el('p', '', par));
+            });
         }
 
         const list = entries.length ? entries : (SHOW_SAMPLES ? samples : []);
@@ -560,7 +649,7 @@
             container.before(el('div', 'sample-note', '[sample letters, just to show the layout]'));
         }
         list.forEach(entry => {
-            const article = el('article', 'entry');
+            const article = el('article', entry.feature ? 'entry feature' : 'entry');
             if (entry.headline) {
                 article.appendChild(el('div', 'headline', entry.headline));
             }
@@ -571,7 +660,7 @@
             article.appendChild(letter);
 
             const reply = el('div', 'reply');
-            addParagraphs(reply, entry.reply);
+            addParagraphs(reply, entry.reply, entry);
             reply.appendChild(el('span', 'signed', 'romcomma'));
             article.appendChild(reply);
 
