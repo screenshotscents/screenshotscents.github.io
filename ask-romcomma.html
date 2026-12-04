@@ -518,6 +518,10 @@
         .feature .reply .note { font-style: italic; text-align: left; }
         .feature .reply .note .blush-name { font-style: normal; animation: textFlush 10s infinite; }
         @media (prefers-reduced-motion: reduce) { .blush-name { animation: none; } }
+        /* ASK BUTTON TEXT: zen antique sits low in its line, so the button has a
+           little less padding on top than the bottom to center the letters by eye.
+           nudge the 1px / 6px numbers to adjust */
+        .ask-box button { line-height: 1.2; padding: 1px 14px 6px; }
     </style>
 </head>
 <body>
