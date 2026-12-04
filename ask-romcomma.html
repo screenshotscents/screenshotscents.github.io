@@ -537,16 +537,16 @@
         }
         /* the ask box text matches the intro text above it */
         .ask-box input#askQuestion { font-size: var(--body); }
-        /* ABOUT GIRL: the drawing that stands next to "about" in the corner, always there.
-           she's as wide as the word "about" and walks left as the about line types out.
-           GAP: change GIRL_GAP in the script (space between her and the text) */
+        /* ABOUT GIRL: the drawing in the bottom-right corner, to the right of "about".
+           she's as wide as the word "about" and stays put.
+           GAP: change 8px below (space between "about" and her) */
+        .about-link, .about-text { right: calc(20px + var(--girl-w, 40px) + 8px) !important; }
         .about-girl {
             position: fixed;
             right: 20px;
             bottom: 20px;
             height: auto;
             z-index: 999;
-            transition: right 0.25s ease-out;
             pointer-events: none;
             user-select: none;
         }
@@ -780,23 +780,21 @@
         // about (same as index.html)
         const aboutLink = document.getElementById('aboutLink');
 
-        // ABOUT GIRL: she stands on the same line as "about", just to its left,
-        // as wide as the word. when the about line types out, she steps left
-        // ahead of it, then walks back once "about" returns.
+        // ABOUT GIRL: she stands in the corner, to the right of "about",
+        // as wide as the word. "about" and its typed line sit just left of her,
+        // so she never has to move.
         const aboutGirl = document.getElementById('aboutGirl');
-        const GIRL_GAP = 8;   // space between her and the text
-        function placeGirl(textEl) {
+        function placeGirl() {
+            if (aboutLink.classList.contains('hidden')) return;
             const a = aboutLink.getBoundingClientRect();
-            if (a.width) {
-                aboutGirl.style.width = a.width + 'px';
-                aboutGirl.style.bottom = (window.innerHeight - a.bottom + a.height * 0.18) + 'px';
-            }
-            const w = textEl ? textEl.getBoundingClientRect().width : a.width;
-            aboutGirl.style.right = (20 + w + GIRL_GAP) + 'px';
+            if (!a.width) return;
+            aboutGirl.style.width = a.width + 'px';
+            aboutGirl.style.bottom = (window.innerHeight - a.bottom + a.height * 0.18) + 'px';
+            document.documentElement.style.setProperty('--girl-w', a.width + 'px');
         }
         placeGirl();
-        if (document.fonts) document.fonts.ready.then(() => placeGirl());
-        window.addEventListener('resize', () => { if (!aboutLink.classList.contains('hidden')) placeGirl(); });
+        if (document.fonts) document.fonts.ready.then(placeGirl);
+        window.addEventListener('resize', placeGirl);
         (function () { return;
             const girl = document.getElementById('aboutGirl');
             const GAP = 10;
@@ -823,7 +821,7 @@
             const fullText = 'romcomma is a blogger who stops and reads nail polish names';
             let i = 0;
             const t = setInterval(() => {
-                if (i < fullText.length) { aboutText.textContent = fullText.substring(0, ++i); placeGirl(aboutText); }
+                if (i < fullText.length) { aboutText.textContent = fullText.substring(0, ++i); }
                 else {
                     clearInterval(t);
                     aboutText.style.borderRight = 'none';
