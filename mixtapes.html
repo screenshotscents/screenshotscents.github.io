@@ -373,11 +373,25 @@
         /* mixtape titles and notes */
         .grid-item-title { font-size: var(--body); }
         .grid-item-content { font-size: var(--body); line-height: var(--leading); }
+
+        /* ABOUT GIRL: the drawing that stands above "about" in the corner, always there.
+           it's sized to exactly the width of the word "about".
+           GAP: change 10 in the script (space between her feet and "about") */
+        .about-girl {
+            position: fixed;
+            right: 20px;
+            bottom: 50px;
+            height: auto;
+            z-index: 999;
+            pointer-events: none;
+            user-select: none;
+        }
     </style>
 </head>
 <body>
     <div id="custom-cursor"></div>
 
+    <img src="about_girl.png" alt="" class="about-girl" id="aboutGirl">
     <a href="#" class="about-link" id="aboutLink">about</a>
 
     <header>
@@ -571,6 +585,23 @@
         }, { passive: true });
 
         const aboutLink = document.getElementById('aboutLink');
+
+        // size the drawing to the width of "about" and stand her right on top of it
+        (function () {
+            const girl = document.getElementById('aboutGirl');
+            const GAP = 10;
+            let w = 0, top = 0;
+            const fit = () => {
+                if (aboutLink.classList.contains('hidden')) return;   // keep her put while "about" is typing
+                const r = aboutLink.getBoundingClientRect();
+                w = r.width; top = window.innerHeight - r.top;
+                girl.style.width = w + 'px';
+                girl.style.bottom = (top + GAP) + 'px';
+            };
+            fit();
+            if (document.fonts) document.fonts.ready.then(fit);
+            window.addEventListener('resize', fit);
+        })();
         let aboutClicked = false;
         aboutLink.addEventListener('click', (e) => {
             e.preventDefault();
