@@ -534,6 +534,26 @@
         #curtain.lifting { opacity: 0; filter: blur(4px); pointer-events: none; }
         html.curtain-seen #curtain { display: none; }
         @media (prefers-reduced-motion: reduce) { #curtain { transition: none; } }
+
+        /* links inside a post: no underline, they blush instead */
+        .blush-link { color: inherit; text-decoration: none; animation: linkFlush 10s infinite; }
+        @keyframes linkFlush {
+            0%   { color: #ffffff; animation-timing-function: ease-in-out; }
+            20%  { color: #ffffff; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            25%  { color: #f8e1e5; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+            38%  { color: #fefafb; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            43%  { color: #f2c8d0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+            53%  { color: #fbeef1; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            58%  { color: #ecadb9; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+            66%  { color: #f4d2d9; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            74%  { color: #e0899a; animation-timing-function: ease-in-out; }
+            76%  { color: #e598a7; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            78%  { color: #e0899a; animation-timing-function: ease-in-out; }
+            80%  { color: #e496a5; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+            82%  { color: #e18e9e; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+            100% { color: #ffffff; }
+        }
+        @media (prefers-reduced-motion: reduce) { .blush-link { animation: none; } }
     </style>
     <script>
         try { if (sessionStorage.getItem('curtainSeen')) document.documentElement.classList.add('curtain-seen'); } catch (e) {}
@@ -634,7 +654,7 @@
         setInterval(updateMoonSymbol, 60000);
 
         const posts = [
-            { timestamp: '2026-12-04T10:00:00', content: 'does it add or subtract?\n\nask romcomma no. 1: casual sex, fuck buddies and the cutthroat c\'s', photo: 'triangle.png', link: 'ask-romcomma.html#does-it-add-or-subtract' },
+            { timestamp: '2026-12-04T10:00:00', content: 'does it add or subtract? [ask romcomma.](ask-romcomma.html#does-it-add-or-subtract)', photo: 'triangle.png', link: 'ask-romcomma.html#does-it-add-or-subtract' },
             { timestamp: '2026-11-18T23:23:00', content: 'DJ Naked In My Room - 002', photo: 'SS002 thumbnail.jpeg', link: 'https://screenshotscents.bandcamp.com/album/dj-naked-in-my-room-screenshot-scents-002' },
             { timestamp: '2026-04-20T11:11:00', content: 'ebilen - 001', photo: 'SS001 thumbnail.png', link: 'https://screenshotscents.bandcamp.com/album/ebilen-screenshot-scents-001' },
             { timestamp: '2026-11-12T21:08:00', content: 'to short-circuit\n\nbumper-to-bumper rush hour traffic on the hottest day of summer\nthe dash read a hundred thirty deg f\nwhile zoomer customer berating siri to check daisos inventory\nshe mustve wanted something very specific\nim just here for the ac\nthe smell of lincoln logs\ndont push yr luck\nhorny tooth pain\nthis too lost to a month called october\napprox three hundred planograms', photo: '' },
@@ -710,15 +730,30 @@
             return div.innerHTML;
         }
 
+        // links inside a post: write [some words](page.html or https://...) and
+        // those words become a blushing link (no underline)
+        const LINK_RE = /\[([^\]]+)\]\(((?:https?:\/\/|[\w-]+\.html)[^)\s]*)\)/g;
+
         function wrapWords(content, postIndex) {
             const escaped = escapeHtml(content);
-            return escaped.split('\n').map((line, lineIndex) =>
-                line.split(' ').map((word, i) => {
-                    const delay = ((i * 0.1) + (postIndex * 0.3)) % 2;
-                    const cls = lineIndex === 0 ? 'word post-title' : 'word';
+            return escaped.split('\n').map((line, lineIndex) => {
+                const cls = lineIndex === 0 ? 'word post-title' : 'word';
+                let i = 0;
+                const words = (text) => text.split(' ').map(word => {
+                    if (!word) return word;
+                    const delay = ((i++ * 0.1) + (postIndex * 0.3)) % 2;
                     return `<span class="${cls}" style="animation-delay:${delay.toFixed(2)}s">${word}</span>`;
-                }).join(' ')
-            ).join('\n');
+                }).join(' ');
+                let out = '', last = 0, m;
+                LINK_RE.lastIndex = 0;
+                while ((m = LINK_RE.exec(line))) {
+                    out += words(line.slice(last, m.index));
+                    const ext = m[2].startsWith('http') ? ' target="_blank"' : '';
+                    out += `<a class="blush-link" href="${m[2]}"${ext}>${words(m[1])}</a>`;
+                    last = LINK_RE.lastIndex;
+                }
+                return out + words(line.slice(last));
+            }).join('\n');
         }
 
         function renderBatch() {
