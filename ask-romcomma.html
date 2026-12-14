@@ -580,6 +580,12 @@
         /* DRAWING AT THE TOP of a letter, above the three columns.
            SIZE: change 520px */
         .feature .top-figure { display: block; width: min(520px, 100%); height: auto; margin: 4px auto 34px; }
+        /* FULL-WIDTH INTRO: the intro text and the ask box line up with the
+           header and the letter's columns (same left and right edges).
+           the last line sits on the left, like the columns below.
+           to go back to the narrow centered intro, delete this block */
+        .intro { max-width: none; text-align-last: left; }
+        .ask-box input#askQuestion { max-width: none; }
     </style>
 </head>
 <body>
