@@ -586,6 +586,10 @@
            to go back to the narrow centered intro, delete this block */
         .intro { max-width: none; text-align-last: left; }
         .ask-box input#askQuestion { max-width: none; }
+        /* the box's gray placeholder (and what people type) stays centered,
+           even though the intro around it now ends its last line on the left */
+        .ask-box input#askQuestion,
+        .ask-box input#askQuestion::placeholder { text-align: center; text-align-last: center; }
     </style>
 </head>
 <body>
